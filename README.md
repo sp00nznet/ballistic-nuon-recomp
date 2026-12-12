@@ -13,10 +13,12 @@ other recomp game repos (e.g. [chipschallenge-lynx-recomp](https://github.com/sp
 
 ## Status
 
-**v0.1.0, pre-alpha.** The toolkit reads Ballistic's executable from the disc:
-one 3.4 MB `sysram` section at 0x80010000, entry 0x80010000, inside a
-1,136-byte signature wrapper. Nothing is recompiled or running yet; the MPE
-decoder is the next toolkit milestone ([nuonrecomp ROADMAP](nuonrecomp/ROADMAP.md)).
+**v0.1.0, pre-alpha.** The toolkit reads Ballistic's executable from the disc
+(one 3.4 MB `sysram` section at 0x80010000, entry 0x80010000, inside a
+1,136-byte signature wrapper) and **disassembles all of its code**: 119,525
+packets, matching the SDK disassembler on every one (nuonrecomp#1). Nothing
+is recompiled or running yet; function discovery and the C emitter are next
+([nuonrecomp ROADMAP](nuonrecomp/ROADMAP.md)).
 
 ## Getting Started
 
