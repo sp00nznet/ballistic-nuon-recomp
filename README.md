@@ -19,9 +19,12 @@ overlays and rasteriser variants it copies to MPEs 1 and 2) and runs from
 your disc image. It shows the title, the menus and Panic Mode, and plays
 level 1 with the keyboard.
 
-Not yet: audio. Needs nuonrecomp#5-#8 (open); the submodule points at #8.
+Not yet: audio; copies of a glass-sphere sprite stay on screen in play.
+Needs nuonrecomp#5-#9 (open); the submodule points at #9.
 
 ## Screenshots
+
+![Ballistic recompiled: title and menus](docs/img/hero.gif)
 
 ![Title](docs/img/title.png) ![Panic Mode, level 1](docs/img/level1.png)
 
