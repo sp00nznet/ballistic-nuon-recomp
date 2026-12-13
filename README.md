@@ -19,12 +19,11 @@ overlays and rasteriser variants it copies to MPEs 1 and 2) and runs from
 your disc image. It shows the title, the menus and Panic Mode, and plays
 level 1 with the keyboard.
 
-Not yet: some sprites draw as solid blocks and every ball is green; no
-audio. Needs nuonrecomp#5, #6 and #7 (open); the submodule points at #7.
+Not yet: audio. Needs nuonrecomp#5-#8 (open); the submodule points at #8.
 
 ## Screenshots
 
-![Panic Mode, level 1](docs/img/level1.png)
+![Title](docs/img/title.png) ![Panic Mode, level 1](docs/img/level1.png)
 
 ## Getting Started
 
