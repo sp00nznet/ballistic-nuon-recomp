@@ -13,12 +13,18 @@ other recomp game repos (e.g. [chipschallenge-lynx-recomp](https://github.com/sp
 
 ## Status
 
-**v0.1.0, pre-alpha.** The toolkit reads Ballistic's executable from the disc
-(one 3.4 MB `sysram` section at 0x80010000, entry 0x80010000, inside a
-1,136-byte signature wrapper) and **disassembles all of its code**: 119,525
-packets, matching the SDK disassembler on every one (nuonrecomp#1). Nothing
-is recompiled or running yet; function discovery and the C emitter are next
-([nuonrecomp ROADMAP](nuonrecomp/ROADMAP.md)).
+**v0.2.0, pre-alpha. Playable.** Ballistic recompiles to C at build time
+(1,419 functions in 187 units: the program on MPE 3, plus the resident loop,
+overlays and rasteriser variants it copies to MPEs 1 and 2) and runs from
+your disc image. It shows the title, the menus and Panic Mode, and plays
+level 1 with the keyboard.
+
+Not yet: some sprites draw as solid blocks and every ball is green; no
+audio. Needs nuonrecomp#5, #6 and #7 (open); the submodule points at #7.
+
+## Screenshots
+
+![Panic Mode, level 1](docs/img/level1.png)
 
 ## Getting Started
 
@@ -27,7 +33,8 @@ is recompiled or running yet; function discovery and the C emitter are next
 1. Download this repo (Code > Download ZIP, or clone it with submodules).
 2. Double-click `Setup.cmd`. It checks for CMake and offers to install it,
    builds the toolkit, asks for your Ballistic disc image (it looks in `game\`
-   and Downloads first) and extracts the game's program to `work\`.
+   and Downloads first), extracts the game's program to `work\`, recompiles
+   it and starts the game.
    Problems are explained in one line; details go to `setup.log`.
 
 ### Step by step
@@ -49,11 +56,29 @@ Prerequisites: Git, CMake 3.16+, Visual Studio 2022 Build Tools (C++).
    ```
    Expected: `wrote work\ballistic.cof (3561394 bytes, entry 0x80010000)`.
    (With Ninja the exe is at `build\nuonrecomp\mperecomp.exe`.)
+4. Configure again so CMake sees the program, and build the game:
+   ```
+   cmake -S . -B build
+   cmake --build build --config Release
+   build\Release\ballistic.exe "game\Ballistic (USA, Europe).iso"
+   ```
 
 ## Usage
 
-`mperecomp info work\ballistic.cof` describes the program. Recompiling and
-running come with the next toolkit milestones.
+```
+build\Release\ballistic.exe "game\Ballistic (USA, Europe).iso"
+```
+
+| Key | Button |
+|---|---|
+| Enter or Space | Start |
+| X / Z | A (fire) / B |
+| arrows | d-pad |
+| Q / E | L / R |
+
+The window has to have focus. `MPE_HEADLESS=1`, `MPE_SHOT=f.bmp` and
+`MPE_PAD` (scripted buttons) are described in
+[the toolkit's RUNTIME.md](nuonrecomp/docs/RUNTIME.md).
 
 ## Building from source
 
