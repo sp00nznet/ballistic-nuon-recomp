@@ -14,13 +14,21 @@ other recomp game repos (e.g. [chipschallenge-lynx-recomp](https://github.com/sp
 ## Status
 
 **v0.2.0, pre-alpha. Playable.** Ballistic recompiles to C at build time
-(1,419 functions in 187 units: the program on MPE 3, plus the resident loop,
+(1,513 functions in 187 units: the program on MPE 3, plus the resident loop,
 overlays and rasteriser variants it copies to MPEs 1 and 2) and runs from
 your disc image. It shows the title, the menus and Panic Mode, and plays
 level 1 with the keyboard.
 
+| | |
+|---|---|
+| Functions recompiled | 1,513 in 187 units (the program plus the code it copies to MPEs 1 and 2) |
+| Decoded like the SDK disassembler | 100% of code packets |
+| Reached | title, menus, Panic Mode level 1, scoring |
+
 Not yet: audio; copies of a glass-sphere sprite stay on screen in play.
-Needs nuonrecomp#5-#9 (open); the submodule points at #9.
+Needs nuonrecomp#5-#11 (open); the submodule points at #11.
+
+Sister ports: [spaceinvadersxl-nuon-recomp](https://github.com/sp00nznet/spaceinvadersxl-nuon-recomp).
 
 ## Screenshots
 
@@ -54,6 +62,7 @@ Prerequisites: Git, CMake 3.16+, Visual Studio 2022 Build Tools (C++).
    ```
 3. Put your disc image at `game\Ballistic (USA, Europe).iso`, then:
    ```
+   mkdir work
    build\nuonrecomp\Release\mperecomp.exe extract "game\Ballistic (USA, Europe).iso" work\ballistic.cof
    ```
    Expected: `wrote work\ballistic.cof (3561394 bytes, entry 0x80010000)`.
@@ -80,13 +89,20 @@ build\Release\ballistic.exe "game\Ballistic (USA, Europe).iso"
 
 The window has to have focus. `MPE_HEADLESS=1`, `MPE_SHOT=f.bmp` and
 `MPE_PAD` (scripted buttons) are described in
-[the toolkit's RUNTIME.md](nuonrecomp/docs/RUNTIME.md).
+[the toolkit's RUNTIME.md](https://github.com/sp00nznet/nuonrecomp/blob/main/docs/RUNTIME.md).
 
-## Building from source
+## Documentation
 
-Step by step, above.
+- [docs/DISC.md](docs/DISC.md): the disc and the program's layout
+- [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md)
+- The toolkit's [README](https://github.com/sp00nznet/nuonrecomp) and `docs/`: the formats, the instruction encoding, the runtime
+
+## Contributors
+
+See **[CONTRIBUTORS.md](CONTRIBUTORS.md)**.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Ballistic is the property of its rights holders;
-nothing from the disc is in this repo.
+MIT for this repository's own files ([LICENSE](LICENSE)). Ballistic belongs to
+its rights holders; nothing from the disc, and nothing generated from it, is
+in this repository ([NOTICE.md](NOTICE.md)).

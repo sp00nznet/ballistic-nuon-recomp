@@ -1,6 +1,18 @@
 # Changelog
 
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
 ## [Unreleased]
+
+### Added
+- NOTICE, CONTRIBUTING and CONTRIBUTORS; a status table and a documentation
+  index in the README.
+- Toolkit at nuonrecomp#11 (no change to how Ballistic plays).
+
+### Fixed
+- `Setup.cmd` was 2.6 MB: its tail had been duplicated thousands of times.
+  It is the one short script again, with the game's name set at the top.
 
 ### Added
 - The game builds and runs: `nuon_recomp()` with Ballistic's MPE 1/2 code
