@@ -8,7 +8,8 @@ All notable changes to this project are documented here. The format follows
 ### Added
 - NOTICE, CONTRIBUTING and CONTRIBUTORS; a status table and a documentation
   index in the README.
-- Toolkit at nuonrecomp#11 (no change to how Ballistic plays).
+- The toolkit submodule tracks nuonrecomp's `main`, now that #1-#12 are
+  merged (no change to how Ballistic plays).
 
 ### Fixed
 - `Setup.cmd` was 2.6 MB: its tail had been duplicated thousands of times.

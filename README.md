@@ -26,7 +26,7 @@ level 1 with the keyboard.
 | Reached | title, menus, Panic Mode level 1, scoring |
 
 Not yet: audio; copies of a glass-sphere sprite stay on screen in play.
-Needs nuonrecomp#5-#11 (open); the submodule points at #11.
+The toolkit submodule tracks nuonrecomp's `main`.
 
 Sister ports: [spaceinvadersxl-nuon-recomp](https://github.com/sp00nznet/spaceinvadersxl-nuon-recomp).
 
